@@ -1,0 +1,17 @@
+<div class="login-container" *ngIf="!isLoggedIn">
+  <h2>Login</h2>
+  <form (ngSubmit)="onLogin()">
+    <input type="text" name="username" [(ngModel)]="loginData.username" placeholder="Username" required>
+    <br>
+    <input type="password" name="password" [(ngModel)]="loginData.password" placeholder="Password" required>
+    <br>
+    <button type="submit">Enter</button>
+  </form>
+  <p style="color: red;" *ngIf="errorMessage">{{ errorMessage }}</p>
+</div>
+
+<div *ngIf="isLoggedIn">
+  <h2>Welcome, {{ loginData.username }}!</h2>
+  <p>You have successfully authenticated via JSON.</p>
+  <button (click)="isLoggedIn = false">Logout</button>
+</div>
